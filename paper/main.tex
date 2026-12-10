@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{\bfseries A finite trap for mirror curves\\ in random polyominoes}
+\author{Prepared for Yusuke Saito with OpenAI Codex}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A local configuration of four occupied and four vacant sites traps a diagonal
+mirror-curve orbit in a square polyomino. Madras's pattern theorem implies
+that, apart from an exponentially small fraction, free polyominoes of area
+$n$ have more than $cn$ orbits for some $c>0$. This answers the zero-density
+question posed in the comments to OEIS A397065.
+\end{abstract}
+
+\section*{The orbit in a four-cell block}
+A polyomino is a nonempty, side-connected set of square lattice cells; holes
+are allowed. Draw the four segments joining adjacent side midpoints in each
+cell. At a shared side the curve continues straight, whereas at a boundary
+side it reflects. Crossings are not junctions. The pairings partition the
+segments into unoriented circuits. Write $L(P)$ for their number.
+
+Identify cells by their lower-left corners. Our pattern requires the cells
+$B=\{(0,0),(1,0),(0,1),(1,1)\}$ to be occupied and the cells
+$V=\{(-1,0),(0,-1),(2,1),(1,2)\}$ to be vacant. No other cells are specified.
+Within the block $[0,2]^2$ the following is a closed orbit:
+\[
+ (2,\tfrac32)\longrightarrow(\tfrac32,2)\longrightarrow(0,\tfrac12)
+ \longrightarrow(\tfrac12,0)\longrightarrow(2,\tfrac32).
+\]
+Indeed, the four exterior cells at the right, top, left, and bottom
+reflection points are exactly the specified vacant cells. At each reflection
+only the direction component normal to that side changes sign; the two
+long legs cross only interior cell sides on their way to the next
+reflection. The orbit never reaches a lattice vertex.
+
+\begin{center}
+\begin{tikzpicture}[scale=.77]
+\foreach \a/\b in {-1/0,0/-1,2/1,1/2}{
+ \draw[gray!65] (\a,\b) rectangle ++(1,1);
+ \draw[gray!65] (\a+.4,\b+.4)--(\a+.6,\b+.6)
+                  (\a+.6,\b+.4)--(\a+.4,\b+.6);}
+\fill[blue!8] (0,0) rectangle (2,2);
+\draw[gray] (0,0) grid (2,2);
+\draw[blue!65!black,very thick] (2,1.5)--(1.5,2)--(0,.5)--(.5,0)--cycle;
+\foreach \a/\b in {2/1.5,1.5/2,0/.5,.5/0}\fill[blue!65!black] (\a,\b) circle(2.1pt);
+\end{tikzpicture}
+
+{\small Shaded cells are occupied; crosses mark required vacancies.}
+\end{center}
+
+\newpage
+\section*{Exponential rarity}
+Let $T(P)$ count translates, not rotations, of the occupied/vacant pattern.
+The constructed orbit has bounding box exactly $[0,2]^2$, so different
+translates yield different unoriented orbits, whether or not their pattern
+supports overlap. Thus $L(P)\ge T(P)$. The pattern is proper in Madras's
+sense: adjoining $(2,0),(3,0),\ldots,(m,0)$ to $B$ gives arbitrarily large
+connected site animals without occupying any element of $V$.
+
+\textbf{Theorem.} There exist $c>0$ and $0<q<1$ such that for all
+sufficiently large $n$, at most a fraction $8q^n$ of free $n$-cell
+polyominoes have $L(P)\le cn$.
+
+\textit{Proof.}
+Let $F_n$ count square-lattice site animals modulo translations; their
+growth constant is $\lambda=\lim_{n\to\infty} F_n^{1/n}$. Let $H_n(c)$
+count such animals with at most $cn$ copies of our pattern. Theorem 2.1
+and Proposition 3.1 of Madras~\cite{madras}, applied to site animals with
+unit weights, give $c>0$ with
+\[
+ \limsup_{n\to\infty} H_n(c)^{1/n}<\lambda .
+\]
+Dividing by $F_n^{1/n}$ gives $H_n(c)/F_n\le q^n$ eventually for some
+$q<1$. Every fixed shape with $L(P)\le cn$ has $T(P)\le cn$ and hence
+contributes to $H_n(c)$. The loop condition is invariant under all eight
+square symmetries. A free shape represents one to eight fixed shapes, so
+the number of exceptional free shapes is at most $H_n(c)$, while the total
+number of free shapes is at least $F_n/8$. This proves the claim.
+\hfill$\square$
+
+Since $1\le cn$ eventually, the monolinear proportion in A397065~\cite{oeis}
+tends to zero exponentially. The argument neither proves its monotonicity
+nor gives a numerical decay constant. Hemmer~\cite{hemmer} treats Young
+diagrams, a different ensemble. Polynomial and graph-theoretic descriptions
+of loop counts are not required here.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{oeis} W. Montgomery, \href{https://oeis.org/A397065}{OEIS A397065},
+\emph{The On-Line Encyclopedia of Integer Sequences}, 2026; see the comment
+on the monolinear proportion.
+\bibitem{madras} N. Madras, \emph{A pattern theorem for lattice clusters},
+\href{https://arxiv.org/abs/math/9902161}{arXiv:math/9902161} (1999),
+Theorem 2.1 and Proposition 3.1.
+\bibitem{hemmer} D. Hemmer, \emph{Billiard Orbits in Young Diagrams:
+Medial Links, Bicycle Spaces, and Domino Tilings},
+\href{https://arxiv.org/abs/2609.16533}{arXiv:2609.16533} (2026).
+\end{thebibliography}
+\medskip
+\textit{AI-assisted research note. Not peer-reviewed; no claim of priority
+or independent human verification.}
+\end{document}

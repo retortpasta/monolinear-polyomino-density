@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: Cite this unrefereed note as a GitHub research note.
+title: Why monolinear polyominoes are exponentially rare
+authors:
+  - name: retortpasta research notes
+date-released: 2026-12-10
+version: 1.0.0
+url: https://github.com/retortpasta/monolinear-polyomino-density

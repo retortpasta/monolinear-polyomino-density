@@ -1,0 +1,10 @@
+n  fixed  free  monolinear-free  fixed-pattern-occurrences
+1 1 1 1 0
+2 2 1 1 0
+3 6 2 2 0
+4 19 5 4 1
+5 63 12 11 4
+6 216 35 28 14
+7 760 108 86 50
+8 2725 369 273 187
+All local fillings and enumerations passed.
